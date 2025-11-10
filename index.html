@@ -1,0 +1,84 @@
+<!doctype html>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Classificador de Número e Potência</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f1f5f9;color:#0f172a;padding:32px}
+.container{max-width:700px;margin:auto;background:white;padding:24px;border-radius:16px;box-shadow:0 5px 18px rgba(0,0,0,0.1)}
+h1{font-size:22px;margin-bottom:10px;color:#1e293b}
+p{color:#475569}
+label{display:block;margin-top:14px;font-weight:bold}
+input{padding:8px;border-radius:6px;border:1px solid #cbd5e1;margin-top:4px}
+button{margin-top:12px;padding:10px 14px;border-radius:8px;border:none;background:#2563eb;color:white;cursor:pointer;font-weight:600}
+.result{margin-top:20px;padding:12px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0}
+.error{color:#dc2626;margin-top:12px}
+footer{margin-top:18px;font-size:13px;color:#64748b;text-align:center}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Classificador de Número e Potência</h1>
+<p>Este programa em HTML/JavaScript pede um número e informa se ele é positivo, negativo ou zero. Também calcula o quadrado e o cubo do número informado.</p>
+
+
+<label for="num">Digite um número:</label>
+<input id="num" type="number" step="any" placeholder="Ex: 3.5" />
+<button id="analisar">Analisar</button>
+
+
+<div class="result" id="saida" hidden></div>
+<div class="error" id="erro" hidden></div>
+
+
+<footer>
+<p>Feito por Maria</p>
+</footer>
+</div>
+
+
+<script>
+const btn = document.getElementById('analisar');
+const numInput = document.getElementById('num');
+const saida = document.getElementById('saida');
+const erro = document.getElementById('erro');
+
+
+btn.addEventListener('click', () => {
+erro.hidden = true;
+saida.hidden = true;
+const valor = parseFloat(numInput.value);
+
+
+if(isNaN(valor)){
+erro.textContent = 'Por favor, digite um número válido!';
+erro.hidden = false;
+return;
+}
+
+
+let tipo;
+if(valor > 0) tipo = 'positivo';
+else if(valor < 0) tipo = 'negativo';
+else tipo = 'zero';
+
+
+const quadrado = valor ** 2;
+const cubo = valor ** 3;
+
+
+saida.innerHTML = `
+O número <strong>${valor}</strong> é <strong>${tipo}</strong>.<br>
+O quadrado de ${valor} é <strong>${quadrado}</strong>.<br>
+O cubo de ${valor} é <strong>${cubo}</strong>.
+`;
+saida.hidden = false;
+});
+
+
+numInput.addEventListener('keypress', (e) => {
+if(e.key === 'Enter') btn.click();
+});
+</script>
+</body>
+</html>
